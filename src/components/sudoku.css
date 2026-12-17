@@ -158,7 +158,7 @@
 }
 
 .board-container {
-  width: min(100%, 432px, calc(100dvh - 255px));
+  width: min(100%, 420px, calc(100dvh - 335px));
   aspect-ratio: 1 / 1;
 }
 
@@ -357,21 +357,20 @@
   color: #ffffff;
 }
 
-/* Number Pad */
+/* Number Pad (3x3 keypad: 1-3 / 4-6 / 7-9) */
 .number-pad {
   display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 
 .num-btn {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
-  height: 54px;
-  padding: 4px 0;
+  height: clamp(38px, 5.4dvh, 48px);
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
@@ -381,7 +380,7 @@
 }
 
 .num-btn:active:not(:disabled) {
-  transform: scale(0.95);
+  transform: scale(0.96);
   background: var(--accent-press);
 }
 
@@ -401,16 +400,37 @@
 }
 
 .num-btn-digit {
-  font-size: 1.45rem;
+  font-size: 1.38rem;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1;
 }
 
 .num-btn-count {
-  font-size: 0.62rem;
+  position: absolute;
+  top: 5px;
+  right: 9px;
+  font-size: 0.66rem;
   font-weight: 600;
   color: var(--muted);
   line-height: 1;
+}
+
+@media (max-height: 700px) {
+  .app-shell {
+    gap: 6px;
+  }
+
+  .controls-dock {
+    gap: 6px;
+  }
+
+  .board-container {
+    width: min(100%, 400px, calc(100dvh - 295px));
+  }
+
+  .num-btn {
+    height: 38px;
+  }
 }
 
 /* Board Overlay (Pause / Win / Loss) */
