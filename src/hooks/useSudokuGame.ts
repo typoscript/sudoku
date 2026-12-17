@@ -4,7 +4,6 @@ import {
   canUndo,
   clearCell,
   createGame,
-  fillAutoNotes,
   getRemainingDigitCounts,
   redo,
   restartGame,
@@ -129,11 +128,6 @@ export function useSudokuGame(isTimerBlocked: boolean) {
     applyGameUpdate((curr) => redo(curr));
   }, [isPaused, applyGameUpdate]);
 
-  const autoFillNotes = useCallback(() => {
-    if (isPaused) return;
-    applyGameUpdate((curr) => fillAutoNotes(curr));
-  }, [isPaused, applyGameUpdate]);
-
   const resetUiForNewBoard = useCallback(() => {
     setSelectedIndex(null);
     setIsNoteMode(false);
@@ -239,7 +233,6 @@ export function useSudokuGame(isTimerBlocked: boolean) {
     eraseCell,
     undoMove,
     redoMove,
-    autoFillNotes,
     startDifficulty,
     startStage,
     restartCurrent,

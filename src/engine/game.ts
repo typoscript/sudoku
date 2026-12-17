@@ -9,7 +9,6 @@ import {
   toggleNoteBit,
 } from './board';
 import { generatePuzzle, generateStagePuzzle } from './generator';
-import { getCandidatesMask } from './solver';
 import type {
   CellValue,
   Difficulty,
@@ -238,38 +237,6 @@ export function toggleCellNote(
 
   const nextNotes = state.notes.slice();
   nextNotes[index] = toggleNoteBit(nextNotes[index]!, digit);
-
-  return {
-    ...state,
-    notes: nextNotes,
-    history: appendHistory(state.history, createSnapshot(state)),
-    future: [],
-    updatedAt: options.now ?? Date.now(),
-  };
-}
-
-/**
- * Populates candidate pencil notes for all empty cells based on the current board.
- */
-export function fillAutoNotes(
-  state: GameState,
-  options: { now?: number } = {},
-): GameState {
-  if (state.status !== 'playing') return state;
-
-  const nextNotes = state.notes.slice();
-  let changed = false;
-  for (let i = 0; i < CELL_COUNT; i++) {
-    if ((state.board[i] ?? 0) === 0) {
-      const mask = getCandidatesMask(state.board, i);
-      if (nextNotes[i] !== mask) {
-        nextNotes[i] = mask;
-        changed = true;
-      }
-    }
-  }
-
-  if (!changed) return state;
 
   return {
     ...state,

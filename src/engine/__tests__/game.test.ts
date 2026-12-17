@@ -8,7 +8,6 @@ import {
   clearCell,
   createGame,
   createGameFromPuzzle,
-  fillAutoNotes,
   hasNote,
   isGivenCell,
   notesToDigits,
@@ -148,14 +147,6 @@ describe('game state manager', () => {
     // Clearing filled cell removes digit
     state = clearCell(state, 2);
     expect(state.board[2]).toBe(0);
-  });
-
-  it('fills auto candidate notes and supports undo', () => {
-    const state = makeClassicGame();
-    const withNotes = fillAutoNotes(state);
-    expect(notesToDigits(withNotes.notes[2]!)).toEqual([1, 2, 4]);
-    expect(withNotes.notes[0]).toBe(0); // given cell untouched
-    expect(undo(withNotes).notes[2]).toBe(0);
   });
 
   it('detects win condition and supports restartGame and tickTimer', () => {

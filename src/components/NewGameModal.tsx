@@ -87,7 +87,9 @@ export function NewGameModal({
                   >
                     <div className="difficulty-card-main">
                       <span className="difficulty-name">
-                        {meta.koLabel}{' '}
+                        <span className={`diff-badge diff-badge--${diff}`}>
+                          {meta.koLabel}
+                        </span>{' '}
                         <span className="difficulty-en">{meta.label}</span>
                       </span>
                       <span className="difficulty-desc">{meta.description}</span>

@@ -83,7 +83,6 @@ export {
   clearCell,
   createGame,
   createGameFromPuzzle,
-  fillAutoNotes,
   isGivenCell,
   redo,
   restartGame,

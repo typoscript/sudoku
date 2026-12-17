@@ -39,6 +39,15 @@
   --stage-cleared-text: #065f46;
   --stage-current-bg: #eff6ff;
 
+  --diff-easy-text: #047857;
+  --diff-easy-bg: #d1fae5;
+  --diff-medium-text: #1d4ed8;
+  --diff-medium-bg: #dbeafe;
+  --diff-hard-text: #b45309;
+  --diff-hard-bg: #fef3c7;
+  --diff-expert-text: #b91c1c;
+  --diff-expert-bg: #fee2e2;
+
   --overlay-bg: rgba(248, 250, 252, 0.74);
   --backdrop-bg: rgba(15, 23, 42, 0.45);
   --board-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
@@ -90,6 +99,15 @@
   --stage-cleared-border: #059669;
   --stage-cleared-text: #a7f3d0;
   --stage-current-bg: #1e3a5f;
+
+  --diff-easy-text: #34d399;
+  --diff-easy-bg: rgba(16, 185, 129, 0.16);
+  --diff-medium-text: #60a5fa;
+  --diff-medium-bg: rgba(59, 130, 246, 0.2);
+  --diff-hard-text: #fbbf24;
+  --diff-hard-bg: rgba(245, 158, 11, 0.18);
+  --diff-expert-text: #f87171;
+  --diff-expert-bg: rgba(239, 68, 68, 0.2);
 
   --overlay-bg: rgba(11, 17, 32, 0.78);
   --backdrop-bg: rgba(0, 0, 0, 0.65);

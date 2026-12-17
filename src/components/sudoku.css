@@ -30,12 +30,47 @@
   justify-content: space-between;
 }
 
-.mode-label {
+.mode-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding-left: 2px;
-  font-size: 1.08rem;
+}
+
+.mode-prefix {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.diff-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.84rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  line-height: 1.25;
+}
+
+.diff-badge--easy {
+  color: var(--diff-easy-text);
+  background: var(--diff-easy-bg);
+}
+
+.diff-badge--medium {
+  color: var(--diff-medium-text);
+  background: var(--diff-medium-bg);
+}
+
+.diff-badge--hard {
+  color: var(--diff-hard-text);
+  background: var(--diff-hard-bg);
+}
+
+.diff-badge--expert {
+  color: var(--diff-expert-text);
+  background: var(--diff-expert-bg);
 }
 
 .header-actions {
@@ -264,8 +299,8 @@
 /* Action Toolbar */
 .action-toolbar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
 }
 
 .tool-btn {
@@ -544,6 +579,9 @@
 }
 
 .difficulty-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.98rem;
   font-weight: 700;
 }

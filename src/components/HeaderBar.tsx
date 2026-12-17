@@ -32,10 +32,8 @@ export function HeaderBar({
   onOpenSettings,
 }: HeaderBarProps) {
   const diffMeta = DIFFICULTY_META[game.difficulty];
-  const modeLabel =
-    game.stage !== undefined
-      ? `Stage ${game.stage} · ${diffMeta.koLabel}`
-      : diffMeta.koLabel;
+  const prefixLabel =
+    game.stage !== undefined ? `Stage ${game.stage}` : '난이도';
 
   const mistakeText =
     game.maxMistakes !== null
@@ -48,7 +46,12 @@ export function HeaderBar({
   return (
     <header className="header-bar">
       <div className="header-top">
-        <span className="mode-label">{modeLabel}</span>
+        <div className="mode-indicator">
+          <span className="mode-prefix">{prefixLabel}</span>
+          <span className={`diff-badge diff-badge--${game.difficulty}`}>
+            {diffMeta.koLabel}
+          </span>
+        </div>
 
         <div className="header-actions">
           <button

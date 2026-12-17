@@ -1,4 +1,4 @@
-import { AutoNotesIcon, EraserIcon, PencilIcon, RedoIcon, UndoIcon } from './icons';
+import { EraserIcon, PencilIcon, RedoIcon, UndoIcon } from './icons';
 
 interface ActionToolbarProps {
   canUndo: boolean;
@@ -9,7 +9,6 @@ interface ActionToolbarProps {
   onRedo: () => void;
   onErase: () => void;
   onToggleNoteMode: () => void;
-  onAutoNotes: () => void;
 }
 
 export function ActionToolbar({
@@ -21,7 +20,6 @@ export function ActionToolbar({
   onRedo,
   onErase,
   onToggleNoteMode,
-  onAutoNotes,
 }: ActionToolbarProps) {
   return (
     <div className="action-toolbar" role="toolbar" aria-label="게임 도구">
@@ -69,17 +67,6 @@ export function ActionToolbar({
           </span>
         </span>
         <span>메모</span>
-      </button>
-
-      <button
-        type="button"
-        className="tool-btn"
-        onClick={onAutoNotes}
-        disabled={disabled}
-        title="모든 빈칸에 가능한 후보 메모 자동 채우기"
-      >
-        <AutoNotesIcon size={20} />
-        <span>자동메모</span>
       </button>
     </div>
   );
