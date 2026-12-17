@@ -279,8 +279,8 @@
 /* Action Toolbar */
 .action-toolbar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
 }
 
 .tool-btn {
@@ -289,13 +289,14 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
-  padding: 6px 4px;
+  padding: 6px 2px;
   border: none;
   border-radius: 12px;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 

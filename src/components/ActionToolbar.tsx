@@ -1,4 +1,4 @@
-import { EraserIcon, HintIcon, PencilIcon, RedoIcon, UndoIcon } from './icons';
+import { AutoNotesIcon, EraserIcon, HintIcon, PencilIcon, RedoIcon, UndoIcon } from './icons';
 
 interface ActionToolbarProps {
   canUndo: boolean;
@@ -9,6 +9,7 @@ interface ActionToolbarProps {
   onRedo: () => void;
   onErase: () => void;
   onToggleNoteMode: () => void;
+  onAutoNotes: () => void;
   onHint: () => void;
 }
 
@@ -21,6 +22,7 @@ export function ActionToolbar({
   onRedo,
   onErase,
   onToggleNoteMode,
+  onAutoNotes,
   onHint,
 }: ActionToolbarProps) {
   return (
@@ -31,7 +33,7 @@ export function ActionToolbar({
         onClick={onUndo}
         disabled={disabled || !canUndo}
       >
-        <UndoIcon size={20} />
+        <UndoIcon size={19} />
         <span>실행취소</span>
       </button>
 
@@ -41,7 +43,7 @@ export function ActionToolbar({
         onClick={onRedo}
         disabled={disabled || !canRedo}
       >
-        <RedoIcon size={20} />
+        <RedoIcon size={19} />
         <span>다시실행</span>
       </button>
 
@@ -51,7 +53,7 @@ export function ActionToolbar({
         onClick={onErase}
         disabled={disabled}
       >
-        <EraserIcon size={20} />
+        <EraserIcon size={19} />
         <span>지우기</span>
       </button>
 
@@ -63,7 +65,7 @@ export function ActionToolbar({
         aria-pressed={isNoteMode}
       >
         <span className="tool-icon-wrap">
-          <PencilIcon size={20} />
+          <PencilIcon size={19} />
           <span className={`note-badge ${isNoteMode ? 'note-badge--on' : ''}`}>
             {isNoteMode ? 'ON' : 'OFF'}
           </span>
@@ -74,10 +76,21 @@ export function ActionToolbar({
       <button
         type="button"
         className="tool-btn"
+        onClick={onAutoNotes}
+        disabled={disabled}
+        title="모든 빈칸에 가능한 후보 메모 자동 채우기"
+      >
+        <AutoNotesIcon size={19} />
+        <span>자동메모</span>
+      </button>
+
+      <button
+        type="button"
+        className="tool-btn"
         onClick={onHint}
         disabled={disabled}
       >
-        <HintIcon size={20} />
+        <HintIcon size={19} />
         <span>힌트</span>
       </button>
     </div>

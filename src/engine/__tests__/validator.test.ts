@@ -76,5 +76,12 @@ describe('validator', () => {
     const partial = boardFromString(VALID_PARTIAL);
     const remainingPartial = getRemainingDigitCounts(partial);
     expect(remainingPartial[5]).toBe(9 - getSameDigitIndices(partial, 5).length);
+
+    // Mistaken digits are ignored when `solution` is supplied
+    const solution = boardFromString(VALID_COMPLETE) as Digit[];
+    const withMistake = partial.slice();
+    withMistake[2] = 1; // solution[2] is 4, so 1 is a mistake
+    const remainingAccurate = getRemainingDigitCounts(withMistake, solution);
+    expect(remainingAccurate[1]).toBe(getRemainingDigitCounts(partial, solution)[1]);
   });
 });

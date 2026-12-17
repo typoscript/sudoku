@@ -6,6 +6,7 @@ import {
   clearCell,
   colOf,
   createGame,
+  fillAutoNotes,
   getRemainingDigitCounts,
   indexOf,
   redo,
@@ -178,6 +179,11 @@ export function App() {
     );
   }, [isPaused, selectedIndex, applyGameUpdate, settings.autoCleanNotes]);
 
+  const handleAutoNotes = useCallback(() => {
+    if (isPaused) return;
+    applyGameUpdate((curr) => fillAutoNotes(curr));
+  }, [isPaused, applyGameUpdate]);
+
   const handleStartDifficulty = useCallback((difficulty: Difficulty) => {
     setPersisted((prev) => {
       const nextGame = createGame({
@@ -316,8 +322,8 @@ export function App() {
   ]);
 
   const remainingCounts = useMemo(
-    () => getRemainingDigitCounts(game.board),
-    [game.board],
+    () => getRemainingDigitCounts(game.board, game.solution),
+    [game.board, game.solution],
   );
 
   const controlsDisabled = game.status !== 'playing' || isPaused;
@@ -362,6 +368,7 @@ export function App() {
           onRedo={handleRedo}
           onErase={handleErase}
           onToggleNoteMode={() => setIsNoteMode((v) => !v)}
+          onAutoNotes={handleAutoNotes}
           onHint={handleHint}
         />
 

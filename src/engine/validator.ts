@@ -115,9 +115,12 @@ export function getSameDigitIndices(
 
 /**
  * Returns how many placements remain (0..9) for each digit 1..9.
+ * When `solution` is provided, only correctly placed digits are deducted so
+ * mistakes left on the board do not distort remaining counts.
  */
 export function getRemainingDigitCounts(
   board: readonly CellValue[],
+  solution?: readonly Digit[],
 ): Record<Digit, number> {
   const counts: Record<Digit, number> = {
     1: 9,
@@ -132,9 +135,9 @@ export function getRemainingDigitCounts(
   };
   for (let i = 0; i < CELL_COUNT; i++) {
     const val = board[i] ?? 0;
-    if (val !== 0) {
-      counts[val] = Math.max(0, counts[val] - 1);
-    }
+    if (val === 0) continue;
+    if (solution && val !== solution[i]) continue;
+    counts[val] = Math.max(0, counts[val] - 1);
   }
   for (const d of DIGITS) {
     if (counts[d] < 0) counts[d] = 0;

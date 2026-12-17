@@ -29,7 +29,7 @@ export function NumberPad({
             ]
               .filter(Boolean)
               .join(' ')}
-            disabled={disabled}
+            disabled={disabled || (isCompleted && !isNoteMode)}
             onClick={() => onInputDigit(digit)}
             aria-label={`숫자 ${digit} (${remaining}개 남음)`}
           >
