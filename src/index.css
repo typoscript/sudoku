@@ -1,14 +1,100 @@
 :root {
+  color-scheme: light;
   --bg: #f8fafc;
   --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --surface-chip: #eef2f6;
+  --surface-active: #e2e8f0;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --board-border: #0f172a;
+  --cell-border: #cbd5e1;
+
   --text: #0f172a;
+  --text-secondary: #334155;
   --muted: #64748b;
+
   --accent: #2563eb;
+  --accent-text: #2563eb;
+  --accent-soft: #dbeafe;
+  --accent-soft-text: #1d4ed8;
+  --accent-press: #eff6ff;
+
   --danger: #dc2626;
+  --success: #059669;
+
+  --cell-peer: #f1f5f9;
+  --cell-same: #dbeafe;
+  --cell-selected: #bfdbfe;
+  --cell-mistake-bg: #fee2e2;
+  --cell-conflict-bg: #fef2f2;
+  --note-text: #64748b;
+  --note-match: #1d4ed8;
+
+  --badge-off-bg: #cbd5e1;
+  --badge-off-text: #334155;
+
+  --stage-cleared-bg: #ecfdf5;
+  --stage-cleared-border: #6ee7b7;
+  --stage-cleared-text: #065f46;
+  --stage-current-bg: #eff6ff;
+
+  --overlay-bg: rgba(248, 250, 252, 0.74);
+  --backdrop-bg: rgba(15, 23, 42, 0.45);
+  --board-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --card-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-subtle: #1e293b;
+  --surface-chip: #1e293b;
+  --surface-active: #334155;
+  --border: #1f2937;
+  --border-strong: #334155;
+  --board-border: #64748b;
+  --cell-border: #243247;
+
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+
+  --accent: #3b82f6;
+  --accent-text: #60a5fa;
+  --accent-soft: #1e3a5f;
+  --accent-soft-text: #93c5fd;
+  --accent-press: #172554;
+
+  --danger: #f87171;
+  --success: #34d399;
+
+  --cell-peer: #172033;
+  --cell-same: #1e3a5f;
+  --cell-selected: #1d4ed8;
+  --cell-mistake-bg: #451a1a;
+  --cell-conflict-bg: #34181c;
+  --note-text: #94a3b8;
+  --note-match: #93c5fd;
+
+  --badge-off-bg: #334155;
+  --badge-off-text: #cbd5e1;
+
+  --stage-cleared-bg: #064e3b;
+  --stage-cleared-border: #059669;
+  --stage-cleared-text: #a7f3d0;
+  --stage-current-bg: #1e3a5f;
+
+  --overlay-bg: rgba(11, 17, 32, 0.78);
+  --backdrop-bg: rgba(0, 0, 0, 0.65);
+  --board-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
 *,
@@ -34,6 +120,7 @@ body,
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 button {

@@ -82,12 +82,18 @@ describe('storage module', () => {
 
   it('updates user settings immutably', () => {
     const initial = createDefaultPersistedData(1000);
-    const updated = withUpdatedSettings(initial, { maxMistakes: null, autoCleanNotes: false }, 2000);
+    const updated = withUpdatedSettings(
+      initial,
+      { maxMistakes: null, autoCleanNotes: false, theme: 'dark' },
+      2000,
+    );
 
     expect(updated.settings.maxMistakes).toBeNull();
     expect(updated.settings.autoCleanNotes).toBe(false);
     expect(updated.settings.highlightSameDigit).toBe(true);
+    expect(updated.settings.theme).toBe('dark');
     expect(initial.settings.maxMistakes).toBe(3);
+    expect(initial.settings.theme).toBe('system');
   });
 
   it('exports and imports JSON backup cleanly and rejects malformed payloads', () => {

@@ -62,10 +62,34 @@ export function App() {
   const [isPaused, setIsPaused] = useState(false);
   const [isNewGameOpen, setIsNewGameOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [systemDark, setSystemDark] = useState<boolean>(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
 
   const game = persisted.activeGame!;
   const { settings } = persisted;
   const anyModalOpen = isNewGameOpen || isSettingsOpen;
+  const resolvedTheme: 'light' | 'dark' =
+    settings.theme === 'system' ? (systemDark ? 'dark' : 'light') : settings.theme;
+
+  // Listen to OS dark/light mode changes
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => setSystemDark(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Sync HTML data-theme attribute and iOS Safari status bar theme-color
+  useEffect(() => {
+    document.documentElement.dataset.theme = resolvedTheme;
+    const themeColor = resolvedTheme === 'dark' ? '#0b1120' : '#f8fafc';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', themeColor);
+    }
+  }, [resolvedTheme]);
 
   // Auto-save to localStorage whenever persisted state updates
   useEffect(() => {
@@ -205,6 +229,12 @@ export function App() {
     });
   }, []);
 
+  const handleToggleTheme = useCallback(() => {
+    handleUpdateSettings({
+      theme: resolvedTheme === 'dark' ? 'light' : 'dark',
+    });
+  }, [resolvedTheme, handleUpdateSettings]);
+
   const handleImportJson = useCallback(
     (raw: string): { ok: true } | { ok: false; error: string } => {
       const result = importDataFromJson(raw);
@@ -297,6 +327,8 @@ export function App() {
       <HeaderBar
         game={game}
         isPaused={isPaused}
+        resolvedTheme={resolvedTheme}
+        onToggleTheme={handleToggleTheme}
         onTogglePause={() => setIsPaused((p) => !p)}
         onOpenNewGame={() => setIsNewGameOpen(true)}
         onOpenSettings={() => setIsSettingsOpen(true)}

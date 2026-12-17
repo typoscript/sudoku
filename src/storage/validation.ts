@@ -11,11 +11,13 @@ import type {
   DifficultyStats,
   GameStats,
   PersistedData,
+  ThemeMode,
   UserSettings,
 } from './types';
 
 const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard', 'expert'];
 const STATUSES: readonly GameStatus[] = ['playing', 'won', 'lost'];
+const THEMES: readonly ThemeMode[] = ['system', 'light', 'dark'];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -121,6 +123,7 @@ export function createDefaultSettings(): UserSettings {
     maxMistakes: 3,
     highlightSameDigit: true,
     autoCleanNotes: true,
+    theme: 'system',
   };
 }
 
@@ -173,6 +176,10 @@ function sanitizeSettings(raw: unknown): UserSettings {
       : isNonNegativeInt(raw.maxMistakes) && raw.maxMistakes >= 1
         ? raw.maxMistakes
         : defaults.maxMistakes;
+  const theme: ThemeMode =
+    typeof raw.theme === 'string' && THEMES.includes(raw.theme as ThemeMode)
+      ? (raw.theme as ThemeMode)
+      : defaults.theme;
   return {
     maxMistakes,
     highlightSameDigit:
@@ -183,6 +190,7 @@ function sanitizeSettings(raw: unknown): UserSettings {
       typeof raw.autoCleanNotes === 'boolean'
         ? raw.autoCleanNotes
         : defaults.autoCleanNotes,
+    theme,
   };
 }
 

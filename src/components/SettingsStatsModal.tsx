@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { Difficulty } from '../engine';
-import type { PersistedData, UserSettings } from '../storage';
+import type { PersistedData, ThemeMode, UserSettings } from '../storage';
 import { exportDataToJson } from '../storage';
 import { DIFFICULTY_META, formatTime } from './format';
 import { CloseIcon } from './icons';
@@ -14,6 +14,11 @@ interface SettingsStatsModalProps {
 }
 
 const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard', 'expert'];
+const THEME_OPTIONS: readonly { value: ThemeMode; label: string }[] = [
+  { value: 'system', label: '시스템' },
+  { value: 'light', label: '라이트' },
+  { value: 'dark', label: '다크' },
+];
 
 export function SettingsStatsModal({
   isOpen,
@@ -161,6 +166,24 @@ export function SettingsStatsModal({
             </div>
           ) : (
             <div className="settings-section">
+              <div className="setting-block">
+                <div className="setting-title">화면 테마</div>
+                <div className="segmented-tabs segmented-tabs--3" role="radiogroup" aria-label="화면 테마 선택">
+                  {THEME_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={settings.theme === opt.value}
+                      className={`seg-tab ${settings.theme === opt.value ? 'seg-tab--active' : ''}`}
+                      onClick={() => onUpdateSettings({ theme: opt.value })}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <label className="setting-row">
                 <div>
                   <div className="setting-title">실수 3회 제한</div>

@@ -1,10 +1,12 @@
 import type { GameState } from '../engine';
 import { DIFFICULTY_META, formatTime } from './format';
-import { PauseIcon, PlayIcon, PlusIcon, SettingsIcon } from './icons';
+import { MoonIcon, PauseIcon, PlayIcon, PlusIcon, SettingsIcon, SunIcon } from './icons';
 
 interface HeaderBarProps {
   game: GameState;
   isPaused: boolean;
+  resolvedTheme: 'light' | 'dark';
+  onToggleTheme: () => void;
   onTogglePause: () => void;
   onOpenNewGame: () => void;
   onOpenSettings: () => void;
@@ -13,6 +15,8 @@ interface HeaderBarProps {
 export function HeaderBar({
   game,
   isPaused,
+  resolvedTheme,
+  onToggleTheme,
   onTogglePause,
   onOpenNewGame,
   onOpenSettings,
@@ -45,6 +49,15 @@ export function HeaderBar({
         </button>
 
         <div className="header-actions">
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onToggleTheme}
+            aria-label={resolvedTheme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
+            title={resolvedTheme === 'dark' ? '라이트 모드' : '다크 모드'}
+          >
+            {resolvedTheme === 'dark' ? <SunIcon size={19} /> : <MoonIcon size={19} />}
+          </button>
           <button
             type="button"
             className="icon-btn"

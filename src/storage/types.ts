@@ -17,6 +17,8 @@ export interface DifficultyStats {
 
 export type GameStats = Record<Difficulty, DifficultyStats>;
 
+export type ThemeMode = 'system' | 'light' | 'dark';
+
 export interface UserSettings {
   /** Maximum mistakes allowed before game over (3 or null for unlimited). */
   maxMistakes: number | null;
@@ -24,6 +26,8 @@ export interface UserSettings {
   highlightSameDigit: boolean;
   /** Automatically erase peer pencil notes when placing a valid digit. */
   autoCleanNotes: boolean;
+  /** Color theme preference (follows OS when set to 'system'). */
+  theme: ThemeMode;
 }
 
 export interface PersistedData {
