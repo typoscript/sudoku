@@ -53,6 +53,16 @@ export function App() {
     setIsSettingsOpen(false);
   }, []);
 
+  const handleRestartWithConfirm = useCallback(() => {
+    const hasProgress =
+      game.status === 'playing' &&
+      (game.history.length > 0 || game.mistakes > 0);
+    if (hasProgress && !window.confirm('현재 게임을 처음부터 다시 시작할까요?')) {
+      return;
+    }
+    restartCurrent();
+  }, [game.status, game.history.length, game.mistakes, restartCurrent]);
+
   useKeyboardControls({
     enabled: !anyModalOpen && !isPaused && game.status === 'playing',
     onInputDigit: inputDigit,
@@ -74,6 +84,7 @@ export function App() {
         resolvedTheme={resolvedTheme}
         onToggleTheme={handleToggleTheme}
         onTogglePause={togglePause}
+        onRestart={handleRestartWithConfirm}
         onOpenNewGame={() => setIsNewGameOpen(true)}
         onOpenSettings={() => setIsSettingsOpen(true)}
       />

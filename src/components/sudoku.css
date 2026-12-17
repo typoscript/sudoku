@@ -30,27 +30,12 @@
   justify-content: space-between;
 }
 
-.mode-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 0.92rem;
-  font-weight: 700;
+.mode-label {
+  padding-left: 2px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--text);
-  cursor: pointer;
-}
-
-.mode-pill:active {
-  background: var(--surface-subtle);
-}
-
-.mode-pill-chevron {
-  font-size: 0.75rem;
-  color: var(--muted);
 }
 
 .header-actions {

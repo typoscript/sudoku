@@ -1,6 +1,14 @@
 import type { GameState } from '../engine';
 import { DIFFICULTY_META, formatTime } from './format';
-import { MoonIcon, PauseIcon, PlayIcon, PlusIcon, SettingsIcon, SunIcon } from './icons';
+import {
+  MoonIcon,
+  PauseIcon,
+  PlayIcon,
+  PlusIcon,
+  RefreshIcon,
+  SettingsIcon,
+  SunIcon,
+} from './icons';
 
 interface HeaderBarProps {
   game: GameState;
@@ -8,6 +16,7 @@ interface HeaderBarProps {
   resolvedTheme: 'light' | 'dark';
   onToggleTheme: () => void;
   onTogglePause: () => void;
+  onRestart: () => void;
   onOpenNewGame: () => void;
   onOpenSettings: () => void;
 }
@@ -18,6 +27,7 @@ export function HeaderBar({
   resolvedTheme,
   onToggleTheme,
   onTogglePause,
+  onRestart,
   onOpenNewGame,
   onOpenSettings,
 }: HeaderBarProps) {
@@ -38,15 +48,7 @@ export function HeaderBar({
   return (
     <header className="header-bar">
       <div className="header-top">
-        <button
-          type="button"
-          className="mode-pill"
-          onClick={onOpenNewGame}
-          aria-label="새 게임 또는 스테이지 선택"
-        >
-          <span className="mode-pill-text">{modeLabel}</span>
-          <span className="mode-pill-chevron" aria-hidden="true">▾</span>
-        </button>
+        <span className="mode-label">{modeLabel}</span>
 
         <div className="header-actions">
           <button
@@ -66,6 +68,15 @@ export function HeaderBar({
             title="새 게임"
           >
             <PlusIcon size={20} />
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onRestart}
+            aria-label="현재 게임 초기화"
+            title="현재 게임 초기화"
+          >
+            <RefreshIcon size={19} />
           </button>
           <button
             type="button"
