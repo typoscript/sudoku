@@ -5,4 +5,4 @@ export { NewGameModal } from './NewGameModal';
 export { NumberPad } from './NumberPad';
 export { SettingsStatsModal } from './SettingsStatsModal';
 export { SudokuBoard } from './SudokuBoard';
-export { DIFFICULTY_META, formatTime } from './format';
+export { formatTime } from './format';

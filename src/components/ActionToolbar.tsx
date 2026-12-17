@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n';
 import { EraserIcon, PencilIcon, RedoIcon, UndoIcon } from './icons';
 
 interface ActionToolbarProps {
@@ -21,8 +22,10 @@ export function ActionToolbar({
   onErase,
   onToggleNoteMode,
 }: ActionToolbarProps) {
+  const { t } = useI18n();
+
   return (
-    <div className="action-toolbar" role="toolbar" aria-label="게임 도구">
+    <div className="action-toolbar" role="toolbar" aria-label={t.toolbar.ariaLabel}>
       <button
         type="button"
         className="tool-btn"
@@ -30,7 +33,7 @@ export function ActionToolbar({
         disabled={disabled || !canUndo}
       >
         <UndoIcon size={20} />
-        <span>실행취소</span>
+        <span>{t.toolbar.undo}</span>
       </button>
 
       <button
@@ -40,7 +43,7 @@ export function ActionToolbar({
         disabled={disabled || !canRedo}
       >
         <RedoIcon size={20} />
-        <span>다시실행</span>
+        <span>{t.toolbar.redo}</span>
       </button>
 
       <button
@@ -50,7 +53,7 @@ export function ActionToolbar({
         disabled={disabled}
       >
         <EraserIcon size={20} />
-        <span>지우기</span>
+        <span>{t.toolbar.erase}</span>
       </button>
 
       <button
@@ -66,7 +69,7 @@ export function ActionToolbar({
             {isNoteMode ? 'ON' : 'OFF'}
           </span>
         </span>
-        <span>메모</span>
+        <span>{t.toolbar.notes}</span>
       </button>
     </div>
   );

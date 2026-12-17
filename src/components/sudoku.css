@@ -539,6 +539,10 @@
   margin-bottom: 14px;
 }
 
+.segmented-tabs--inline {
+  margin-bottom: 0;
+}
+
 .segmented-tabs--3 {
   grid-template-columns: repeat(3, 1fr);
   margin-bottom: 0;

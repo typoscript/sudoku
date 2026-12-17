@@ -8,6 +8,12 @@ import {
   type GameStatus,
   type HistoryEntry,
 } from '../engine';
+import {
+  detectDefaultLocale,
+  getMessages,
+  isLocale,
+  type Locale,
+} from '../i18n/messages';
 import type {
   DifficultyStats,
   GameStats,
@@ -125,6 +131,7 @@ export function createDefaultSettings(): UserSettings {
     highlightSameDigit: true,
     autoCleanNotes: true,
     theme: 'system',
+    locale: detectDefaultLocale(),
   };
 }
 
@@ -183,6 +190,7 @@ function sanitizeSettings(raw: unknown): UserSettings {
     typeof raw.theme === 'string' && THEMES.includes(raw.theme as ThemeMode)
       ? (raw.theme as ThemeMode)
       : defaults.theme;
+  const locale: Locale = isLocale(raw.locale) ? raw.locale : defaults.locale;
   return {
     maxMistakes,
     highlightSameDigit:
@@ -194,6 +202,7 @@ function sanitizeSettings(raw: unknown): UserSettings {
         ? raw.autoCleanNotes
         : defaults.autoCleanNotes,
     theme,
+    locale,
   };
 }
 
@@ -231,36 +240,40 @@ export function sanitizePersistedData(raw: unknown, now = Date.now()): Persisted
 /**
  * Strictly validates an imported JSON payload (either wrapped ExportPayload or raw PersistedData).
  */
-export function parseAndValidateImport(raw: string): { ok: true; data: PersistedData } | { ok: false; error: string } {
+export function parseAndValidateImport(
+  raw: string,
+  locale: Locale = 'ko',
+): { ok: true; data: PersistedData } | { ok: false; error: string } {
+  const err = getMessages(locale).importErrors;
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
   } catch {
-    return { ok: false, error: '올바른 JSON 형식이 아닙니다.' };
+    return { ok: false, error: err.invalidJson };
   }
 
   if (!isRecord(parsed)) {
-    return { ok: false, error: 'JSON 최상위 구조가 객체가 아닙니다.' };
+    return { ok: false, error: err.invalidRoot };
   }
 
   // Support both ExportPayload wrapper ({ app: 'sudoku-pwa', version: 1, data: ... }) and raw PersistedData
   let candidate: unknown = parsed;
   if ('data' in parsed) {
     if (parsed.app !== undefined && parsed.app !== 'sudoku-pwa') {
-      return { ok: false, error: 'Sudoku PWA 백업 파일이 아닙니다.' };
+      return { ok: false, error: err.wrongApp };
     }
     if (parsed.version !== 1) {
-      return { ok: false, error: `지원하지 않는 백업 버전입니다: ${String(parsed.version)}` };
+      return { ok: false, error: err.unsupportedVersion(String(parsed.version)) };
     }
     candidate = parsed.data;
   }
 
   if (!isRecord(candidate) || candidate.version !== 1) {
-    return { ok: false, error: '유효한 Sudoku 데이터 구조가 아닙니다.' };
+    return { ok: false, error: err.invalidStructure };
   }
 
   if (candidate.activeGame !== null && candidate.activeGame !== undefined && !isValidGameState(candidate.activeGame)) {
-    return { ok: false, error: '저장된 진행 중인 보드 데이터가 손상되었습니다.' };
+    return { ok: false, error: err.corruptedBoard };
   }
 
   if (
@@ -268,11 +281,11 @@ export function parseAndValidateImport(raw: string): { ok: true; data: Persisted
     (!Array.isArray(candidate.clearedStages) ||
       !candidate.clearedStages.every((s) => typeof s === 'number' && Number.isInteger(s) && s >= 1))
   ) {
-    return { ok: false, error: '클리어 스테이지 목록이 올바르지 않습니다.' };
+    return { ok: false, error: err.invalidStages };
   }
 
   if (!isRecord(candidate.stats)) {
-    return { ok: false, error: '통계 데이터가 누락되었거나 올바르지 않습니다.' };
+    return { ok: false, error: err.missingStats };
   }
 
   return { ok: true, data: sanitizePersistedData(candidate) };

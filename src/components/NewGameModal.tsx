@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { difficultyForStage, type Difficulty } from '../engine';
+import { useI18n } from '../i18n';
 import type { GameStats } from '../storage';
 import { getNextUnclearedStage } from '../storage';
-import { DIFFICULTY_META, formatTime } from './format';
+import { formatTime } from './format';
 import { CheckIcon, CloseIcon } from './icons';
 
 interface NewGameModalProps {
@@ -29,6 +30,7 @@ export function NewGameModal({
   onStartStage,
   onRestartCurrent,
 }: NewGameModalProps) {
+  const { t } = useI18n();
   const [tab, setTab] = useState<'free' | 'stage'>(
     currentStage !== undefined ? 'stage' : 'free',
   );
@@ -39,11 +41,22 @@ export function NewGameModal({
   const nextStage = getNextUnclearedStage(clearedStages);
 
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="새 게임 선택">
+    <div
+      className="modal-backdrop"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.newGameModal.title}
+    >
       <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h2>새 게임</h2>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="닫기">
+          <h2>{t.newGameModal.title}</h2>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onClose}
+            aria-label={t.newGameModal.close}
+          >
             <CloseIcon size={20} />
           </button>
         </div>
@@ -56,7 +69,7 @@ export function NewGameModal({
             className={`seg-tab ${tab === 'free' ? 'seg-tab--active' : ''}`}
             onClick={() => setTab('free')}
           >
-            난이도 선택
+            {t.newGameModal.tabFree}
           </button>
           <button
             type="button"
@@ -65,7 +78,7 @@ export function NewGameModal({
             className={`seg-tab ${tab === 'stage' ? 'seg-tab--active' : ''}`}
             onClick={() => setTab('stage')}
           >
-            스테이지 ({clearedStages.length}/{STAGE_COUNT})
+            {t.newGameModal.tabStage(clearedStages.length, STAGE_COUNT)}
           </button>
         </div>
 
@@ -73,7 +86,6 @@ export function NewGameModal({
           {tab === 'free' ? (
             <div className="difficulty-list">
               {DIFFICULTIES.map((diff) => {
-                const meta = DIFFICULTY_META[diff];
                 const diffStats = stats[diff];
                 return (
                   <button
@@ -88,16 +100,24 @@ export function NewGameModal({
                     <div className="difficulty-card-main">
                       <span className="difficulty-name">
                         <span className={`diff-badge diff-badge--${diff}`}>
-                          {meta.koLabel}
+                          {t.difficultyLabel[diff]}
                         </span>{' '}
-                        <span className="difficulty-en">{meta.label}</span>
+                        <span className="difficulty-en">
+                          {t.difficultySubLabel[diff]}
+                        </span>
                       </span>
-                      <span className="difficulty-desc">{meta.description}</span>
+                      <span className="difficulty-desc">
+                        {t.difficultyClues[diff]}
+                      </span>
                     </div>
                     <div className="difficulty-card-meta">
-                      <span>클리어 {diffStats.won}회</span>
+                      <span>{t.newGameModal.wonCount(diffStats.won)}</span>
                       {diffStats.bestTimeSeconds !== null && (
-                        <span>최고 {formatTime(diffStats.bestTimeSeconds)}</span>
+                        <span>
+                          {t.newGameModal.bestTime(
+                            formatTime(diffStats.bestTimeSeconds),
+                          )}
+                        </span>
                       )}
                     </div>
                   </button>
@@ -114,7 +134,10 @@ export function NewGameModal({
                   onClose();
                 }}
               >
-                다음 도전: Stage {nextStage} ({DIFFICULTY_META[difficultyForStage(nextStage)].koLabel})
+                {t.newGameModal.nextChallenge(
+                  nextStage,
+                  t.difficultyLabel[difficultyForStage(nextStage)],
+                )}
               </button>
 
               <div className="stage-grid">
@@ -162,7 +185,7 @@ export function NewGameModal({
                 onClose();
               }}
             >
-              현재 판 처음부터 다시 풀기
+              {t.newGameModal.restartCurrent}
             </button>
           </div>
         </div>

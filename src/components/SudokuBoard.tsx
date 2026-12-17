@@ -12,6 +12,7 @@ import {
   type CellValue,
   type GameState,
 } from '../engine';
+import { useI18n } from '../i18n';
 
 interface SudokuBoardProps {
   game: GameState;
@@ -28,6 +29,7 @@ export function SudokuBoard({
   isPaused,
   onSelectCell,
 }: SudokuBoardProps) {
+  const { t } = useI18n();
   const peerSet = useMemo(() => {
     if (selectedIndex === null) return new Set<number>();
     return new Set(getRelatedCells(selectedIndex).peers);
@@ -43,7 +45,7 @@ export function SudokuBoard({
       <div
         className={`sudoku-board ${isPaused ? 'sudoku-board--paused' : ''}`}
         role="grid"
-        aria-label="9x9 스도쿠 보드"
+        aria-label={t.board.gridLabel}
       >
         {Array.from({ length: CELL_COUNT }, (_, idx) => {
           const r = rowOf(idx);
@@ -80,7 +82,7 @@ export function SudokuBoard({
               key={idx}
               type="button"
               role="gridcell"
-              aria-label={`${r + 1}행 ${c + 1}열 ${val === 0 ? '빈 칸' : `숫자 ${val}`}`}
+              aria-label={t.board.cellLabel(r + 1, c + 1, val)}
               aria-selected={isSelected}
               className={classes.join(' ')}
               onClick={() => onSelectCell(idx)}

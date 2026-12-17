@@ -1,5 +1,6 @@
 import type { GameState } from '../engine';
-import { DIFFICULTY_META, formatTime } from './format';
+import { useI18n } from '../i18n';
+import { formatTime } from './format';
 
 interface GameEndOverlayProps {
   game: GameState;
@@ -18,43 +19,44 @@ export function GameEndOverlay({
   onNewGame,
   onRestart,
 }: GameEndOverlayProps) {
+  const { t } = useI18n();
+
   if (game.status === 'playing' && !isPaused) return null;
+
+  const diffLabel = t.difficultyLabel[game.difficulty];
+  const puzzleLabel =
+    game.stage !== undefined ? t.header.stagePrefix(game.stage) : diffLabel;
 
   return (
     <div className="board-overlay" role="dialog" aria-modal="true">
       <div className="overlay-card">
         {game.status === 'playing' && isPaused && (
           <>
-            <h3>일시 정지</h3>
+            <h3>{t.overlay.pausedTitle}</h3>
             <p className="overlay-sub">
               {game.stage !== undefined
-                ? `Stage ${game.stage} · ${DIFFICULTY_META[game.difficulty].koLabel}`
-                : DIFFICULTY_META[game.difficulty].koLabel}{' '}
+                ? `${t.header.stagePrefix(game.stage)} · ${diffLabel}`
+                : diffLabel}{' '}
               · {formatTime(game.elapsedSeconds)}
             </p>
             <button type="button" className="primary-btn" onClick={onResume}>
-              계속 풀기
+              {t.overlay.resume}
             </button>
           </>
         )}
 
         {game.status === 'won' && (
           <>
-            <h3>클리어!</h3>
-            <p className="overlay-sub">
-              {game.stage !== undefined
-                ? `Stage ${game.stage}`
-                : DIFFICULTY_META[game.difficulty].koLabel}{' '}
-              퍼즐을 완료했습니다.
-            </p>
+            <h3>{t.overlay.wonTitle}</h3>
+            <p className="overlay-sub">{t.overlay.wonSubtitle(puzzleLabel)}</p>
             <div className="overlay-metrics">
               <div>
                 <span className="overlay-metric-val">{formatTime(game.elapsedSeconds)}</span>
-                <span className="overlay-metric-lbl">기록</span>
+                <span className="overlay-metric-lbl">{t.overlay.timeMetric}</span>
               </div>
               <div>
                 <span className="overlay-metric-val">{game.mistakes}</span>
-                <span className="overlay-metric-lbl">실수</span>
+                <span className="overlay-metric-lbl">{t.overlay.mistakesMetric}</span>
               </div>
             </div>
             <div className="overlay-actions">
@@ -64,15 +66,15 @@ export function GameEndOverlay({
                   className="primary-btn"
                   onClick={() => onNextStage(game.stage! + 1)}
                 >
-                  다음 스테이지 (Stage {game.stage + 1})
+                  {t.overlay.nextStage(game.stage + 1)}
                 </button>
               ) : (
                 <button type="button" className="primary-btn" onClick={onNewGame}>
-                  새 게임 시작
+                  {t.overlay.startNewGame}
                 </button>
               )}
               <button type="button" className="secondary-btn" onClick={onNewGame}>
-                난이도 / 스테이지 선택
+                {t.overlay.chooseDifficultyOrStage}
               </button>
             </div>
           </>
@@ -80,16 +82,14 @@ export function GameEndOverlay({
 
         {game.status === 'lost' && (
           <>
-            <h3>게임 오버</h3>
-            <p className="overlay-sub">
-              실수 제한({game.maxMistakes}회)에 도달했습니다.
-            </p>
+            <h3>{t.overlay.lostTitle}</h3>
+            <p className="overlay-sub">{t.overlay.lostSubtitle(game.maxMistakes)}</p>
             <div className="overlay-actions">
               <button type="button" className="primary-btn" onClick={onRestart}>
-                같은 판 다시 도전
+                {t.overlay.retrySamePuzzle}
               </button>
               <button type="button" className="secondary-btn" onClick={onNewGame}>
-                새 게임 선택
+                {t.overlay.chooseNewGame}
               </button>
             </div>
           </>

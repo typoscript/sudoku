@@ -3,6 +3,7 @@ export type {
   ExportPayload,
   GameStats,
   ImportResult,
+  Locale,
   PersistedData,
   StorageLike,
   ThemeMode,

@@ -1,4 +1,5 @@
 import { DIGITS, type Digit } from '../engine';
+import { useI18n } from '../i18n';
 
 interface NumberPadProps {
   remainingCounts: Record<Digit, number>;
@@ -13,8 +14,10 @@ export function NumberPad({
   disabled,
   onInputDigit,
 }: NumberPadProps) {
+  const { t } = useI18n();
+
   return (
-    <div className="number-pad" role="group" aria-label="숫자 입력 패드">
+    <div className="number-pad" role="group" aria-label={t.numpad.ariaLabel}>
       {DIGITS.map((digit) => {
         const remaining = remainingCounts[digit];
         const isCompleted = remaining === 0;
@@ -31,7 +34,7 @@ export function NumberPad({
               .join(' ')}
             disabled={disabled || (isCompleted && !isNoteMode)}
             onClick={() => onInputDigit(digit)}
-            aria-label={`숫자 ${digit} (${remaining}개 남음)`}
+            aria-label={t.numpad.digitAria(digit, remaining)}
           >
             <span className="num-btn-digit">{digit}</span>
             <span className="num-btn-count">{remaining}</span>

@@ -191,7 +191,7 @@ export function useSudokuGame(isTimerBlocked: boolean) {
 
   const importJson = useCallback(
     (raw: string): { ok: true } | { ok: false; error: string } => {
-      const result = importDataFromJson(raw);
+      const result = importDataFromJson(raw, undefined, settings.locale);
       if (!result.ok) return result;
       const imported = result.data.activeGame
         ? result.data
@@ -207,7 +207,7 @@ export function useSudokuGame(isTimerBlocked: boolean) {
       setIsPaused(false);
       return { ok: true };
     },
-    [],
+    [settings.locale],
   );
 
   const remainingCounts = useMemo(

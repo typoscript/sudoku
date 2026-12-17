@@ -9,6 +9,7 @@ import {
   SudokuBoard,
 } from './components';
 import { useKeyboardControls, useSudokuGame, useTheme } from './hooks';
+import { I18nProvider, getMessages } from './i18n';
 import './components/sudoku.css';
 
 export function App() {
@@ -56,11 +57,12 @@ export function App() {
     const hasProgress =
       game.status === 'playing' &&
       (game.history.length > 0 || game.mistakes > 0);
-    if (hasProgress && !window.confirm('현재 게임을 처음부터 다시 시작할까요?')) {
+    const confirmText = getMessages(settings.locale).confirm.restartCurrent;
+    if (hasProgress && !window.confirm(confirmText)) {
       return;
     }
     restartCurrent();
-  }, [game.status, game.history.length, game.mistakes, restartCurrent]);
+  }, [game.status, game.history.length, game.mistakes, settings.locale, restartCurrent]);
 
   useKeyboardControls({
     enabled: !anyModalOpen && !isPaused && game.status === 'playing',
@@ -76,74 +78,76 @@ export function App() {
   const controlsDisabled = game.status !== 'playing' || isPaused;
 
   return (
-    <div className="app-shell">
-      <HeaderBar
-        game={game}
-        isPaused={isPaused}
-        resolvedTheme={resolvedTheme}
-        onToggleTheme={handleToggleTheme}
-        onTogglePause={togglePause}
-        onRestart={handleRestartWithConfirm}
-        onOpenNewGame={() => setIsNewGameOpen(true)}
-        onOpenSettings={() => setIsSettingsOpen(true)}
-      />
-
-      <main className="board-stage">
-        <SudokuBoard
-          game={game}
-          selectedIndex={selectedIndex}
-          highlightSameDigit={settings.highlightSameDigit}
-          isPaused={isPaused}
-          onSelectCell={setSelectedIndex}
-        />
-        <GameEndOverlay
+    <I18nProvider locale={settings.locale}>
+      <div className="app-shell">
+        <HeaderBar
           game={game}
           isPaused={isPaused}
-          onResume={() => setIsPaused(false)}
-          onNextStage={startStage}
-          onNewGame={() => setIsNewGameOpen(true)}
-          onRestart={restartCurrent}
-        />
-      </main>
-
-      <section className="controls-dock" aria-label="입력 컨트롤">
-        <ActionToolbar
-          canUndo={canUndoMove}
-          canRedo={canRedoMove}
-          isNoteMode={isNoteMode}
-          disabled={controlsDisabled}
-          onUndo={undoMove}
-          onRedo={redoMove}
-          onErase={eraseCell}
-          onToggleNoteMode={toggleNoteMode}
+          resolvedTheme={resolvedTheme}
+          onToggleTheme={handleToggleTheme}
+          onTogglePause={togglePause}
+          onRestart={handleRestartWithConfirm}
+          onOpenNewGame={() => setIsNewGameOpen(true)}
+          onOpenSettings={() => setIsSettingsOpen(true)}
         />
 
-        <NumberPad
-          remainingCounts={remainingCounts}
-          isNoteMode={isNoteMode}
-          disabled={controlsDisabled}
-          onInputDigit={inputDigit}
+        <main className="board-stage">
+          <SudokuBoard
+            game={game}
+            selectedIndex={selectedIndex}
+            highlightSameDigit={settings.highlightSameDigit}
+            isPaused={isPaused}
+            onSelectCell={setSelectedIndex}
+          />
+          <GameEndOverlay
+            game={game}
+            isPaused={isPaused}
+            onResume={() => setIsPaused(false)}
+            onNextStage={startStage}
+            onNewGame={() => setIsNewGameOpen(true)}
+            onRestart={restartCurrent}
+          />
+        </main>
+
+        <section className="controls-dock" aria-label={getMessages(settings.locale).toolbar.ariaLabel}>
+          <ActionToolbar
+            canUndo={canUndoMove}
+            canRedo={canRedoMove}
+            isNoteMode={isNoteMode}
+            disabled={controlsDisabled}
+            onUndo={undoMove}
+            onRedo={redoMove}
+            onErase={eraseCell}
+            onToggleNoteMode={toggleNoteMode}
+          />
+
+          <NumberPad
+            remainingCounts={remainingCounts}
+            isNoteMode={isNoteMode}
+            disabled={controlsDisabled}
+            onInputDigit={inputDigit}
+          />
+        </section>
+
+        <NewGameModal
+          isOpen={isNewGameOpen}
+          stats={persisted.stats}
+          clearedStages={persisted.clearedStages}
+          currentStage={game.stage}
+          onClose={() => setIsNewGameOpen(false)}
+          onStartDifficulty={startDifficulty}
+          onStartStage={startStage}
+          onRestartCurrent={restartCurrent}
         />
-      </section>
 
-      <NewGameModal
-        isOpen={isNewGameOpen}
-        stats={persisted.stats}
-        clearedStages={persisted.clearedStages}
-        currentStage={game.stage}
-        onClose={() => setIsNewGameOpen(false)}
-        onStartDifficulty={startDifficulty}
-        onStartStage={startStage}
-        onRestartCurrent={restartCurrent}
-      />
-
-      <SettingsStatsModal
-        isOpen={isSettingsOpen}
-        persisted={persisted}
-        onClose={() => setIsSettingsOpen(false)}
-        onUpdateSettings={updateSettings}
-        onImportJson={importJson}
-      />
-    </div>
+        <SettingsStatsModal
+          isOpen={isSettingsOpen}
+          persisted={persisted}
+          onClose={() => setIsSettingsOpen(false)}
+          onUpdateSettings={updateSettings}
+          onImportJson={importJson}
+        />
+      </div>
+    </I18nProvider>
   );
 }

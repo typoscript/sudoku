@@ -2,6 +2,7 @@ import type { Difficulty, GameState } from '../engine';
 import type {
   ExportPayload,
   ImportResult,
+  Locale,
   PersistedData,
   StorageLike,
   UserSettings,
@@ -179,8 +180,9 @@ export function exportDataToJson(data: PersistedData, now = new Date()): string 
 export function importDataFromJson(
   raw: string,
   storage?: StorageLike,
+  locale: Locale = 'ko',
 ): ImportResult {
-  const result = parseAndValidateImport(raw);
+  const result = parseAndValidateImport(raw, locale);
   if (!result.ok) return result;
   savePersistedData(result.data, storage);
   return result;

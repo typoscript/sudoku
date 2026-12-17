@@ -1,4 +1,7 @@
 import type { Difficulty, GameState } from '../engine';
+import type { Locale } from '../i18n/messages';
+
+export type { Locale };
 
 export interface StorageLike {
   getItem(key: string): string | null;
@@ -28,6 +31,8 @@ export interface UserSettings {
   autoCleanNotes: boolean;
   /** Color theme preference (follows OS when set to 'system'). */
   theme: ThemeMode;
+  /** UI language ('ko' | 'en'). */
+  locale: Locale;
 }
 
 export interface PersistedData {

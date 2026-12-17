@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createGame, setCellValue, tickTimer, toggleCellNote } from '../../engine';
+import { detectDefaultLocale } from '../../i18n/messages';
 import {
   STORAGE_KEY,
   clearPersistedData,
@@ -82,9 +83,10 @@ describe('storage module', () => {
 
   it('updates user settings immutably and migrates legacy 3-mistake limit to 5', () => {
     const initial = createDefaultPersistedData(1000);
+    const nextLocale = initial.settings.locale === 'ko' ? 'en' : 'ko';
     const updated = withUpdatedSettings(
       initial,
-      { maxMistakes: null, autoCleanNotes: false, theme: 'dark' },
+      { maxMistakes: null, autoCleanNotes: false, theme: 'dark', locale: nextLocale },
       2000,
     );
 
@@ -92,8 +94,17 @@ describe('storage module', () => {
     expect(updated.settings.autoCleanNotes).toBe(false);
     expect(updated.settings.highlightSameDigit).toBe(true);
     expect(updated.settings.theme).toBe('dark');
+    expect(updated.settings.locale).toBe(nextLocale);
     expect(initial.settings.maxMistakes).toBe(5);
     expect(initial.settings.theme).toBe('system');
+    expect(initial.settings.locale).toBe(detectDefaultLocale());
+
+    // English localized import error message
+    const badEn = importDataFromJson('{not json', undefined, 'en');
+    expect(badEn.ok).toBe(false);
+    if (!badEn.ok) {
+      expect(badEn.error).toContain('Invalid JSON');
+    }
 
     // Legacy persisted data with maxMistakes: 3 upgrades cleanly to 5
     const storage = createMemoryStorage();
