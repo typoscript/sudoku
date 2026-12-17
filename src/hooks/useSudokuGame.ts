@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  applyHint,
   canRedo,
   canUndo,
   clearCell,
@@ -130,15 +129,6 @@ export function useSudokuGame(isTimerBlocked: boolean) {
     applyGameUpdate((curr) => redo(curr));
   }, [isPaused, applyGameUpdate]);
 
-  const useHint = useCallback(() => {
-    if (isPaused) return;
-    applyGameUpdate((curr) =>
-      applyHint(curr, selectedIndex ?? undefined, {
-        autoCleanNotes: settings.autoCleanNotes,
-      }),
-    );
-  }, [isPaused, selectedIndex, applyGameUpdate, settings.autoCleanNotes]);
-
   const autoFillNotes = useCallback(() => {
     if (isPaused) return;
     applyGameUpdate((curr) => fillAutoNotes(curr));
@@ -249,7 +239,6 @@ export function useSudokuGame(isTimerBlocked: boolean) {
     eraseCell,
     undoMove,
     redoMove,
-    useHint,
     autoFillNotes,
     startDifficulty,
     startStage,

@@ -76,8 +76,8 @@ export {
 } from './generator';
 
 export {
+  DEFAULT_MAX_MISTAKES,
   MAX_HISTORY,
-  applyHint,
   canRedo,
   canUndo,
   clearCell,

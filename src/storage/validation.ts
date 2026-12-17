@@ -1,5 +1,6 @@
 import {
   CELL_COUNT,
+  DEFAULT_MAX_MISTAKES,
   isCellValue,
   isDigit,
   type Difficulty,
@@ -120,7 +121,7 @@ export function createDefaultStats(): GameStats {
 
 export function createDefaultSettings(): UserSettings {
   return {
-    maxMistakes: 3,
+    maxMistakes: DEFAULT_MAX_MISTAKES,
     highlightSameDigit: true,
     autoCleanNotes: true,
     theme: 'system',
@@ -174,7 +175,9 @@ function sanitizeSettings(raw: unknown): UserSettings {
     raw.maxMistakes === null
       ? null
       : isNonNegativeInt(raw.maxMistakes) && raw.maxMistakes >= 1
-        ? raw.maxMistakes
+        ? raw.maxMistakes === 3
+          ? DEFAULT_MAX_MISTAKES
+          : raw.maxMistakes
         : defaults.maxMistakes;
   const theme: ThemeMode =
     typeof raw.theme === 'string' && THEMES.includes(raw.theme as ThemeMode)
@@ -209,9 +212,15 @@ export function sanitizePersistedData(raw: unknown, now = Date.now()): Persisted
     expert: sanitizeDifficultyStats(rawStats.expert),
   };
 
+  const activeGame = isValidGameState(raw.activeGame)
+    ? raw.activeGame.status === 'playing' && raw.activeGame.maxMistakes === 3
+      ? { ...raw.activeGame, maxMistakes: DEFAULT_MAX_MISTAKES }
+      : raw.activeGame
+    : null;
+
   return {
     version: 1,
-    activeGame: isValidGameState(raw.activeGame) ? raw.activeGame : null,
+    activeGame,
     clearedStages: sanitizeClearedStages(raw.clearedStages),
     stats,
     settings: sanitizeSettings(raw.settings),

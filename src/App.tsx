@@ -34,7 +34,6 @@ export function App() {
     eraseCell,
     undoMove,
     redoMove,
-    useHint,
     autoFillNotes,
     startDifficulty,
     startStage,
@@ -108,7 +107,6 @@ export function App() {
           onErase={eraseCell}
           onToggleNoteMode={toggleNoteMode}
           onAutoNotes={autoFillNotes}
-          onHint={useHint}
         />
 
         <NumberPad

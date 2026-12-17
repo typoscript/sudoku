@@ -46,6 +46,7 @@ export interface MoveOptions {
 }
 
 export const MAX_HISTORY = 250;
+export const DEFAULT_MAX_MISTAKES = 5;
 
 function makeGameId(difficulty: Difficulty, now: number, stage?: number): string {
   if (stage !== undefined) {
@@ -102,7 +103,8 @@ export function createGameFromPuzzle(
     board: puzzle.slice(),
     notes: createEmptyNotes(),
     mistakes: 0,
-    maxMistakes: options.maxMistakes === undefined ? 3 : options.maxMistakes,
+    maxMistakes:
+      options.maxMistakes === undefined ? DEFAULT_MAX_MISTAKES : options.maxMistakes,
     elapsedSeconds: 0,
     status: 'playing',
     history: [],
@@ -311,35 +313,6 @@ export function redo(state: GameState, options: { now?: number } = {}): GameStat
     future: state.future.slice(0, -1),
     updatedAt: options.now ?? Date.now(),
   };
-}
-
-/**
- * Reveals the solution digit at `index` (or the first empty/incorrect cell if omitted).
- */
-export function applyHint(
-  state: GameState,
-  index?: number,
-  options: MoveOptions = {},
-): GameState {
-  if (state.status !== 'playing') return state;
-
-  let targetIndex = index;
-  if (
-    targetIndex === undefined ||
-    !isValidIndex(targetIndex) ||
-    state.board[targetIndex] === state.solution[targetIndex]
-  ) {
-    targetIndex = -1;
-    for (let i = 0; i < CELL_COUNT; i++) {
-      if (state.board[i] !== state.solution[i]) {
-        targetIndex = i;
-        break;
-      }
-    }
-  }
-
-  if (targetIndex === -1) return state;
-  return setCellValue(state, targetIndex, state.solution[targetIndex]!, options);
 }
 
 /**

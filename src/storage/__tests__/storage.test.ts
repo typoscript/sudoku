@@ -80,7 +80,7 @@ describe('storage module', () => {
     expect(data.stats.easy.bestStreak).toBe(3);
   });
 
-  it('updates user settings immutably', () => {
+  it('updates user settings immutably and migrates legacy 3-mistake limit to 5', () => {
     const initial = createDefaultPersistedData(1000);
     const updated = withUpdatedSettings(
       initial,
@@ -92,8 +92,23 @@ describe('storage module', () => {
     expect(updated.settings.autoCleanNotes).toBe(false);
     expect(updated.settings.highlightSameDigit).toBe(true);
     expect(updated.settings.theme).toBe('dark');
-    expect(initial.settings.maxMistakes).toBe(3);
+    expect(initial.settings.maxMistakes).toBe(5);
     expect(initial.settings.theme).toBe('system');
+
+    // Legacy persisted data with maxMistakes: 3 upgrades cleanly to 5
+    const storage = createMemoryStorage();
+    const legacyGame = createGame({ difficulty: 'easy', seed: 'legacy', maxMistakes: 3, now: 1000 });
+    storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        ...initial,
+        activeGame: legacyGame,
+        settings: { ...initial.settings, maxMistakes: 3 },
+      }),
+    );
+    const loaded = loadPersistedData(storage);
+    expect(loaded.settings.maxMistakes).toBe(5);
+    expect(loaded.activeGame?.maxMistakes).toBe(5);
   });
 
   it('exports and imports JSON backup cleanly and rejects malformed payloads', () => {

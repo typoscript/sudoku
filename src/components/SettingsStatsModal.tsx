@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import type { Difficulty } from '../engine';
+import { DEFAULT_MAX_MISTAKES, type Difficulty } from '../engine';
 import type { PersistedData, ThemeMode, UserSettings } from '../storage';
 import { exportDataToJson } from '../storage';
 import { DIFFICULTY_META, formatTime } from './format';
@@ -186,14 +186,16 @@ export function SettingsStatsModal({
 
               <label className="setting-row">
                 <div>
-                  <div className="setting-title">실수 3회 제한</div>
+                  <div className="setting-title">실수 {DEFAULT_MAX_MISTAKES}회 제한</div>
                   <div className="setting-desc">끄면 실수 횟수만 카운트하고 게임오버 없음</div>
                 </div>
                 <input
                   type="checkbox"
                   checked={settings.maxMistakes !== null}
                   onChange={(e) =>
-                    onUpdateSettings({ maxMistakes: e.target.checked ? 3 : null })
+                    onUpdateSettings({
+                      maxMistakes: e.target.checked ? DEFAULT_MAX_MISTAKES : null,
+                    })
                   }
                 />
               </label>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  DEFAULT_MAX_MISTAKES,
   MAX_HISTORY,
-  applyHint,
   boardFromString,
   canRedo,
   canUndo,
@@ -28,7 +28,7 @@ const CLASSIC_PUZZLE =
 const CLASSIC_SOLUTION =
   '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
 
-function makeClassicGame(maxMistakes: number | null = 3): GameState {
+function makeClassicGame(maxMistakes: number | null = DEFAULT_MAX_MISTAKES): GameState {
   return createGameFromPuzzle(
     boardFromString(CLASSIC_PUZZLE),
     boardFromString(CLASSIC_SOLUTION) as Digit[],
@@ -95,8 +95,11 @@ describe('game state manager', () => {
     expect(state.puzzle).toEqual(initialBoard);
   });
 
-  it('counts mistakes, preserves mistake count across undo, and transitions to lost', () => {
-    let state = makeClassicGame(2);
+  it('defaults maxMistakes to 5 and transitions to lost on reaching limit', () => {
+    let state = makeClassicGame();
+    expect(state.maxMistakes).toBe(5);
+
+    state = makeClassicGame(2);
 
     // Wrong digit at cell 2 (solution is 4)
     state = setCellValue(state, 2, 1);
@@ -155,7 +158,7 @@ describe('game state manager', () => {
     expect(undo(withNotes).notes[2]).toBe(0);
   });
 
-  it('detects win condition and supports applyHint and restartGame', () => {
+  it('detects win condition and supports restartGame and tickTimer', () => {
     const solution = boardFromString(CLASSIC_SOLUTION) as Digit[];
     const almostSolved: CellValue[] = solution.slice();
     almostSolved[80] = 0;
@@ -168,10 +171,6 @@ describe('game state manager', () => {
     const wonByMove = setCellValue(state, 80, solution[80]!);
     expect(wonByMove.status).toBe('won');
     expect(tickTimer(wonByMove, 5).elapsedSeconds).toBe(0);
-
-    const wonByHint = applyHint(state);
-    expect(wonByHint.status).toBe('won');
-    expect(wonByHint.board[80]).toBe(solution[80]);
 
     const playingWithTime = tickTimer(state, 12);
     expect(playingWithTime.elapsedSeconds).toBe(12);

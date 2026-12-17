@@ -1,4 +1,4 @@
-import { AutoNotesIcon, EraserIcon, HintIcon, PencilIcon, RedoIcon, UndoIcon } from './icons';
+import { AutoNotesIcon, EraserIcon, PencilIcon, RedoIcon, UndoIcon } from './icons';
 
 interface ActionToolbarProps {
   canUndo: boolean;
@@ -10,7 +10,6 @@ interface ActionToolbarProps {
   onErase: () => void;
   onToggleNoteMode: () => void;
   onAutoNotes: () => void;
-  onHint: () => void;
 }
 
 export function ActionToolbar({
@@ -23,7 +22,6 @@ export function ActionToolbar({
   onErase,
   onToggleNoteMode,
   onAutoNotes,
-  onHint,
 }: ActionToolbarProps) {
   return (
     <div className="action-toolbar" role="toolbar" aria-label="게임 도구">
@@ -33,7 +31,7 @@ export function ActionToolbar({
         onClick={onUndo}
         disabled={disabled || !canUndo}
       >
-        <UndoIcon size={19} />
+        <UndoIcon size={20} />
         <span>실행취소</span>
       </button>
 
@@ -43,7 +41,7 @@ export function ActionToolbar({
         onClick={onRedo}
         disabled={disabled || !canRedo}
       >
-        <RedoIcon size={19} />
+        <RedoIcon size={20} />
         <span>다시실행</span>
       </button>
 
@@ -53,7 +51,7 @@ export function ActionToolbar({
         onClick={onErase}
         disabled={disabled}
       >
-        <EraserIcon size={19} />
+        <EraserIcon size={20} />
         <span>지우기</span>
       </button>
 
@@ -65,7 +63,7 @@ export function ActionToolbar({
         aria-pressed={isNoteMode}
       >
         <span className="tool-icon-wrap">
-          <PencilIcon size={19} />
+          <PencilIcon size={20} />
           <span className={`note-badge ${isNoteMode ? 'note-badge--on' : ''}`}>
             {isNoteMode ? 'ON' : 'OFF'}
           </span>
@@ -80,18 +78,8 @@ export function ActionToolbar({
         disabled={disabled}
         title="모든 빈칸에 가능한 후보 메모 자동 채우기"
       >
-        <AutoNotesIcon size={19} />
+        <AutoNotesIcon size={20} />
         <span>자동메모</span>
-      </button>
-
-      <button
-        type="button"
-        className="tool-btn"
-        onClick={onHint}
-        disabled={disabled}
-      >
-        <HintIcon size={19} />
-        <span>힌트</span>
       </button>
     </div>
   );

@@ -20,7 +20,7 @@ export type GameStats = Record<Difficulty, DifficultyStats>;
 export type ThemeMode = 'system' | 'light' | 'dark';
 
 export interface UserSettings {
-  /** Maximum mistakes allowed before game over (3 or null for unlimited). */
+  /** Maximum mistakes allowed before game over (5 or null for unlimited). */
   maxMistakes: number | null;
   /** Highlight all cells matching the selected cell's digit. */
   highlightSameDigit: boolean;
