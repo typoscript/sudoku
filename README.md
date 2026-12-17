@@ -23,6 +23,7 @@
 src/
 ├── engine/      # React 의존성 없는 순수 TypeScript 스도쿠 엔진 (생성기, 솔버, 검증, 메모, Undo/Redo)
 ├── storage/     # localStorage 자동 저장, 통계/클리어 스테이지 관리, JSON 백업/복원
+├── hooks/       # 게임 상태/타이머/자동저장, 테마, 키보드 단축키 커스텀 훅
 └── components/  # 아이폰 세로 화면(100dvh) 최적화 모바일 퍼스트 React UI
 ```
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  MAX_HISTORY,
   applyHint,
   boardFromString,
   canRedo,
@@ -193,5 +194,13 @@ describe('game state manager', () => {
     const restored = JSON.parse(serialized) as GameState;
     expect(restored).toEqual(state);
     expect(canUndo(restored)).toBe(true);
+  });
+
+  it('caps undo history length at MAX_HISTORY', () => {
+    let state = makeClassicGame();
+    for (let i = 0; i < MAX_HISTORY + 15; i++) {
+      state = toggleCellNote(state, 2, 1);
+    }
+    expect(state.history).toHaveLength(MAX_HISTORY);
   });
 });

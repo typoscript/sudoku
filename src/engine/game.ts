@@ -45,6 +45,8 @@ export interface MoveOptions {
   now?: number;
 }
 
+export const MAX_HISTORY = 250;
+
 function makeGameId(difficulty: Difficulty, now: number, stage?: number): string {
   if (stage !== undefined) {
     return `stage-${stage}-${now}`;
@@ -60,6 +62,14 @@ function createSnapshot(state: GameState): HistoryEntry {
     board: state.board.slice(),
     notes: state.notes.slice(),
   };
+}
+
+function appendHistory(
+  history: readonly HistoryEntry[],
+  snapshot: HistoryEntry,
+): HistoryEntry[] {
+  const next = [...history, snapshot];
+  return next.length > MAX_HISTORY ? next.slice(next.length - MAX_HISTORY) : next;
 }
 
 export function isGivenCell(state: GameState, index: number): boolean {
@@ -170,7 +180,7 @@ export function setCellValue(
     notes: nextNotes,
     mistakes: nextMistakes,
     status: nextStatus,
-    history: [...state.history, createSnapshot(state)],
+    history: appendHistory(state.history, createSnapshot(state)),
     future: [],
     updatedAt: now,
   };
@@ -204,7 +214,7 @@ export function clearCell(
     ...state,
     board: nextBoard,
     notes: nextNotes,
-    history: [...state.history, createSnapshot(state)],
+    history: appendHistory(state.history, createSnapshot(state)),
     future: [],
     updatedAt: options.now ?? Date.now(),
   };
@@ -230,7 +240,7 @@ export function toggleCellNote(
   return {
     ...state,
     notes: nextNotes,
-    history: [...state.history, createSnapshot(state)],
+    history: appendHistory(state.history, createSnapshot(state)),
     future: [],
     updatedAt: options.now ?? Date.now(),
   };
@@ -262,7 +272,7 @@ export function fillAutoNotes(
   return {
     ...state,
     notes: nextNotes,
-    history: [...state.history, createSnapshot(state)],
+    history: appendHistory(state.history, createSnapshot(state)),
     future: [],
     updatedAt: options.now ?? Date.now(),
   };
@@ -297,7 +307,7 @@ export function redo(state: GameState, options: { now?: number } = {}): GameStat
     ...state,
     board: next.board.slice(),
     notes: next.notes.slice(),
-    history: [...state.history, createSnapshot(state)],
+    history: appendHistory(state.history, createSnapshot(state)),
     future: state.future.slice(0, -1),
     updatedAt: options.now ?? Date.now(),
   };

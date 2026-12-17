@@ -76,6 +76,7 @@ export {
 } from './generator';
 
 export {
+  MAX_HISTORY,
   applyHint,
   canRedo,
   canUndo,
