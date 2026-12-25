@@ -211,8 +211,8 @@ export function useSudokuGame(isTimerBlocked: boolean) {
   );
 
   const remainingCounts = useMemo(
-    () => getRemainingDigitCounts(game.board, game.solution),
-    [game.board, game.solution],
+    () => getRemainingDigitCounts(game.board),
+    [game.board],
   );
 
   return {

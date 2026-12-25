@@ -94,24 +94,29 @@ describe('game state manager', () => {
     expect(state.puzzle).toEqual(initialBoard);
   });
 
-  it('defaults maxMistakes to 5 and transitions to lost on reaching limit', () => {
+  it('counts mistakes only on row, column, or 3x3 box conflicts and transitions to lost on reaching limit', () => {
     let state = makeClassicGame();
     expect(state.maxMistakes).toBe(5);
 
     state = makeClassicGame(2);
 
-    // Wrong digit at cell 2 (solution is 4)
+    // Digit 1 at cell 2 differs from solution (4), but has no row/col/box conflict -> not a mistake
     state = setCellValue(state, 2, 1);
+    expect(state.mistakes).toBe(0);
+    expect(state.status).toBe('playing');
+
+    // Placing 1 at cell 3 (same row as user-placed 1 at cell 2) conflicts -> mistake #1
+    state = setCellValue(state, 3, 1);
     expect(state.mistakes).toBe(1);
     expect(state.status).toBe('playing');
 
-    // Undo removes the wrong digit from board, but keeps mistake count = 1
+    // Undo removes the conflicting digit from board, but keeps mistake count = 1
     state = undo(state);
-    expect(state.board[2]).toBe(0);
+    expect(state.board[3]).toBe(0);
     expect(state.mistakes).toBe(1);
 
-    // Second mistake hits maxMistakes = 2 -> game lost
-    state = setCellValue(state, 2, 2);
+    // Placing 5 at cell 2 conflicts with given 5 at cell 0 (same row/box) -> mistake #2 -> game lost
+    state = setCellValue(state, 2, 5);
     expect(state.mistakes).toBe(2);
     expect(state.status).toBe('lost');
     expect(canUndo(state)).toBe(false);
@@ -120,10 +125,11 @@ describe('game state manager', () => {
 
   it('supports unlimited mistakes when maxMistakes is null', () => {
     let state = makeClassicGame(null);
-    state = setCellValue(state, 2, 1);
-    state = setCellValue(state, 2, 2);
-    state = setCellValue(state, 2, 9);
-    state = setCellValue(state, 2, 8);
+    // All four placements conflict with existing peers of cell 2 (row 0 / col 2 / box 0)
+    state = setCellValue(state, 2, 5); // row 0 + box 0
+    state = setCellValue(state, 2, 7); // row 0
+    state = setCellValue(state, 2, 8); // col 2 + box 0
+    state = setCellValue(state, 2, 9); // box 0
     expect(state.mistakes).toBe(4);
     expect(state.status).toBe('playing');
   });

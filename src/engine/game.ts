@@ -133,8 +133,8 @@ export function createGame(options: CreateGameOptions): GameState {
 
 /**
  * Places a digit (1..9) into an editable cell.
- * Tracks mistakes against the unique solution, cleans peer notes when valid,
- * updates Undo/Redo stacks, and checks win/loss status.
+ * Tracks mistakes when the placement conflicts with a row, column, or 3x3 box peer,
+ * cleans peer notes when valid, updates Undo/Redo stacks, and checks win/loss status.
  */
 export function setCellValue(
   state: GameState,
@@ -165,7 +165,7 @@ export function setCellValue(
     }
   }
 
-  const isMistake = digit !== state.solution[index];
+  const isMistake = !isPlacementLegal;
   const nextMistakes = isMistake ? state.mistakes + 1 : state.mistakes;
 
   let nextStatus: GameStatus = state.status;

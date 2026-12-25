@@ -6,7 +6,6 @@ import {
   findConflicts,
   getRelatedCells,
   hasNote,
-  isCellMistake,
   isGivenCell,
   rowOf,
   type CellValue,
@@ -60,8 +59,7 @@ export function SudokuBoard({
             selectedDigit !== 0 &&
             val === selectedDigit &&
             !isSelected;
-          const isMistake =
-            !given && (isCellMistake(game.board, game.solution, idx) || conflicts.has(idx));
+          const isMistake = !given && conflicts.has(idx);
           const isConflictGiven = given && conflicts.has(idx);
 
           const classes = ['cell'];
